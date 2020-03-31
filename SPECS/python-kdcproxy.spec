@@ -2,7 +2,7 @@
 
 Name:           python-%{realname}
 Version:        0.3.2
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        MS-KKDCP (kerberos proxy) WSGI module
 
 License:        MIT
@@ -13,6 +13,7 @@ BuildArch:      noarch
 BuildRequires:  python2-devel
 
 Patch0: Downgrade-socket-problems-to-warnings.patch
+Patch1: Always-buffer-TCP-data-in-__handle_recv.patch
 
 %if 0%{?rhel} == 0
 BuildRequires:  python-tox
@@ -55,6 +56,7 @@ minimal configuration.
 %prep
 %setup -q -n %{realname}-%{version}
 %patch0 -p1 -b .Downgrade-socket-problems-to-warnings
+%patch1 -p1 -b .Always-buffer-TCP-data-in-__handle_recv
 
 %build
 %{__python} setup.py build
@@ -87,6 +89,10 @@ tox --sitepackages -e py27,py34
 %endif
 
 %changelog
+* Tue Sep 03 2019 Robbie Harwood <rharwood@redhat.com> - 0.3.2-3
+- Always buffer TCP data in __handle_recv()
+- Resolves: #1746107
+
 * Mon Dec 17 2018 Robbie Harwood <rharwood@redhat.com> - 0.3.2-2
 - Downgrade socket problems to warnings
 - Resolves: #1525925

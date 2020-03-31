@@ -1,4 +1,4 @@
-From ea304c819659a8f54d9545eff9af262898a3193a Mon Sep 17 00:00:00 2001
+From 9ee34b339ccf0525dc3f724c22120338156353f6 Mon Sep 17 00:00:00 2001
 From: Robbie Harwood <rharwood@redhat.com>
 Date: Tue, 3 Jul 2018 15:04:28 -0400
 Subject: [PATCH] Downgrade socket problems to warnings
